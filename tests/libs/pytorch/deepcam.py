@@ -30,7 +30,7 @@ class DeepCAMGPUtest(DeepCAMBase):
         local_batch_size = 1
         part = self.current_partition.fullname
         if part == "archer2:compute-gpu":
-            data_dir_prefix = "/work/z19/shared/mlperf-hpc/deepcam/mini"
+            data_dir_prefix = "/epccfs/z19/shared/mlperf-hpc/deepcam/mini"
             local_batch_size = 8
             self.extra_resources = {
                 "qos": {"qos": "gpu-exc"},
@@ -38,7 +38,7 @@ class DeepCAMGPUtest(DeepCAMBase):
             }
         elif part == "cirrus:compute-gpu":
             self.modules = ["nvidia/cudnn/8.6.0-cuda-11.6"]
-            data_dir_prefix = "/work/z19/shared/mlperf-hpc/deepcam/mini/"
+            data_dir_prefix = "/epccfs/z19/shared/mlperf-hpc/deepcam/mini/"
             local_batch_size = 1
             self.extra_resources = {
                 "qos": {"qos": "gpu"},
@@ -56,7 +56,7 @@ class DeepCAMGPUtest(DeepCAMBase):
         ]
         self.env_vars = {
             "OMP_NUM_THREADS": "1",
-            "HOME": "${HOME/home/work}",
+            "HOME": "${HOME/home/epccfs}",
             "JOB_OUTPUT_PATH": "./results/${SLURM_JOB_ID}",
         }
         activate_pytorch = os.path.join(
@@ -119,9 +119,9 @@ class DeepCAMCPUtest(DeepCAMBase):
 
         data_dir_prefix = None
         if self.current_system.name in ["cirrus-ex"]:
-            data_dir_prefix = "/work/z19/shared/mlperf-hpc/deepcam/mini/"
+            data_dir_prefix = "/epccfs/z19/shared/mlperf-hpc/deepcam/mini/"
         if self.current_system.name in ["archer2"]:
-            data_dir_prefix = "/work/z19/shared/mlperf-hpc/deepcam/mini/"
+            data_dir_prefix = "/epccfs/z19/shared/mlperf-hpc/deepcam/mini/"
 
         self.executable_opts = [
             train_script,
@@ -137,7 +137,7 @@ class DeepCAMCPUtest(DeepCAMBase):
 
         self.env_vars = {
             "OMP_NUM_THREADS": "${SLURM_CPUS_PER_TASK}",
-            "HOME": "${HOME/home/work}",
+            "HOME": "${HOME/home/epccfs}",
             "JOB_OUTPUT_PATH": "./results/${SLURM_JOB_ID}",
             "SRUN_CPUS_PER_TASK": "${SLURM_CPUS_PER_TASK}",
         }
